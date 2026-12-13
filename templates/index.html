@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Dehazing System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <h1>🌫 Hybrid Image Dehazing System</h1>
+    <p class="subtitle">Dark Channel Prior · Lane Detection · YOLOv8 Object Detection</p>
+
+    {% if error %}
+    <div class="alert-box critical">
+        <span class="alert-icon">❌</span>
+        <div>
+            <strong>Error</strong>
+            <p>{{ error }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="upload-box">
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="image" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.bmp" required>
+            <label for="fileInput" class="file-label">📂 Choose Image</label>
+            <button type="submit">🚀 Upload &amp; Process</button>
+        </form>
+    </div>
+
+    {% if original and output %}
+
+    <div class="result-section">
+        <h2>Results</h2>
+        <div class="image-grid">
+            <div class="image-card">
+                <h3>Original Image</h3>
+                <img src="{{ original }}" alt="Original">
+            </div>
+            <div class="image-card">
+                <h3>Dehazed Image</h3>
+                <img src="{{ dehazed }}" alt="Dehazed">
+            </div>
+            <div class="image-card">
+                <h3>Lane + Object Detection</h3>
+                <img src="{{ output }}" alt="Final Output">
+            </div>
+        </div>
+    </div>
+
+    {% if timing %}
+    <div class="timing-bar">
+        <span>⏱ Dehazing: <b>{{ timing.dehaze_ms }}ms</b></span>
+        <span>🛣 Lane Detection: <b>{{ timing.lane_ms }}ms</b></span>
+        <span>🤖 YOLO: <b>{{ timing.yolo_ms }}ms</b></span>
+        <span>Total: <b>{{ timing.total_ms }}ms</b></span>
+    </div>
+    {% endif %}
+
+    {% if alerts %}
+    <div class="alerts-section">
+        <h2>🚨 System Alerts</h2>
+        <div class="alerts-grid">
+        {% for alert in alerts %}
+            <div class="alert-box {{ alert.level }}">
+                <span class="alert-icon">{{ alert.icon }}</span>
+                <div class="alert-content">
+                    <strong>{{ alert.title }}</strong>
+                    <p>{{ alert.message }}</p>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
